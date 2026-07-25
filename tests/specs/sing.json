@@ -7,7 +7,7 @@
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Directly submit text for song generation"
+              "text": "Send the words or idea you want me to turn into a song."
             }
           }
         ],

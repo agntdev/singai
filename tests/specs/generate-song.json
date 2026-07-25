@@ -5,15 +5,49 @@
       {
         "expect": [
           {
-            "method": "sendMessage",
+            "method": "editMessageText",
             "payload": {
-              "text": "Finalize options and start MP3 generation"
+              "text": "Send me the words, idea, or tiny story you’d like turned into a song."
             }
           }
         ],
         "send": {
           "callback": "generate:song"
         }
+      }
+    ]
+  },
+  {
+    "name": "Text-to-song choices lead to a safe generation retry",
+    "steps": [
+      {
+        "send": { "callback": "generate:song" },
+        "expect": [{ "method": "editMessageText", "payload": { "text": "Send me the words, idea, or tiny story you’d like turned into a song." } }]
+      },
+      {
+        "send": { "text": "Dancing under city lights" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "Nice spark. Pick the sound for your song." } }]
+      },
+      {
+        "send": { "callback": "song:style:pop" },
+        "expect": [{ "method": "editMessageText", "payload": { "text": "Great choice. Now pick the song language." } }]
+      },
+      {
+        "send": { "callback": "song:language:auto" },
+        "expect": [{ "method": "editMessageText", "payload": { "text": "Ready to make a Pop song in Auto-detect." } }]
+      },
+      {
+        "send": { "callback": "generate:song" },
+        "expect": [{ "method": "editMessageText", "payload": { "text": "Song making isn’t set up yet. Tap Retry after the music service is connected." } }]
+      }
+    ]
+  },
+  {
+    "name": "Blocked content stays out of generation",
+    "steps": [
+      {
+        "send": { "text": "Write explicit sex lyrics" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "I can’t turn that into a song. Try a safer, kinder idea instead." } }]
       }
     ]
   }
